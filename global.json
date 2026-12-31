@@ -1,0 +1,14 @@
+{
+  "sdk": {
+    "version": "11.0.101",
+    "rollForward": "latestFeature",
+    "allowPrerelease": false
+  },
+  "msbuild-sdks": {
+    "Aetos.Build.Sdk": "0.4.0",
+    "MSTest.Sdk": "4.5.3"
+  },
+  "test": {
+    "runner": "Microsoft.Testing.Platform"
+  }
+}

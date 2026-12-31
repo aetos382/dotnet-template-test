@@ -1,0 +1,30 @@
+name: "CI"
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@v6.1.0
+        with:
+          global-json-file: global.json
+
+      - uses: aetos382/actions/dotnet-test@v1.5.0
+        if: ${{ !github.event.repository.is_template }}
+
+  # A mistake in renovate.json is easy to miss until Renovate stops after the merge, so validate it before.
+  # gh actions-lock does not pin the `uses` of a job, so it refers to @main, as the presets do.
+  renovate-config:
+    uses: aetos382/renovate-presets/.github/workflows/renovate-config.yml@main
